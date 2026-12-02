@@ -1,0 +1,11 @@
+name: SSH test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Runner IP: $(curl -s https://api.ipify.org)"
+          for t in doraimpson.com:22 doraimpson.com:443 ach.org:22; do
+            timeout 10 bash -c "</dev/tcp/${t%:*}/${t#*:}" && echo "$t open" || echo "$t BLOCKED"
+          done
